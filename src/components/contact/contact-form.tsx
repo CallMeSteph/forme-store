@@ -7,7 +7,7 @@ import { buttonStyles } from "@/components/ui/button";
 const topics = ["Product question", "Delivery & returns", "Studio visit", "Trade & interiors", "Something else"];
 
 const field =
-  "mt-2 w-full border border-ink/25 bg-paper px-4 text-[0.9375rem] placeholder:text-taupe focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "mt-2 w-full border border-ink/25 bg-paper px-4 text-base sm:text-[0.9375rem] placeholder:text-taupe focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 export function ContactForm() {
   const [sentName, setSentName] = useState<string | null>(null);

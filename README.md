@@ -51,9 +51,9 @@ src/
     catalog.ts         Search, filter, sort and URL helpers
     cart-store.ts      Cart store (useSyncExternalStore + localStorage)
     format.ts          Currency formatting
-    images.ts          Blur placeholder helper (server-only use)
+    images.ts          Blur placeholders + photo framing (cover vs. toned mat), server-only
 public/images/         Bundled, locally optimised photography
-scripts/generate-blur.py  Regenerates src/lib/blur-data.generated.ts
+scripts/generate-blur.py  Regenerates blur-data.generated.ts and image-meta.generated.ts
 ```
 
 ## Development
@@ -66,7 +66,7 @@ npx tsc --noEmit
 npm run build && npm start
 ```
 
-If you add or replace images in `public/images`, regenerate the blur placeholders with `python3 scripts/generate-blur.py` (requires Pillow).
+If you add or replace images in `public/images`, regenerate the image metadata with `python3 scripts/generate-blur.py` (requires Pillow). It writes the blur placeholders plus each photo's intrinsic size and an edge-sampled backdrop tone: wide shots and low-resolution details are then mounted whole on a matching mat (with a soft contact shadow) instead of being cropped or upscaled inside the 4:5 product frames.
 
 ## Deploying to Vercel
 

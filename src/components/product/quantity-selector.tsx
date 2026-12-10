@@ -42,7 +42,7 @@ export function QuantitySelector({ value, onChange, label, size = "md", max = si
           const next = Number.parseInt(event.target.value, 10);
           if (Number.isFinite(next)) onChange(Math.min(max, Math.max(1, next)));
         }}
-        className="w-10 bg-transparent text-center text-sm tabular-nums focus:outline-none focus-visible:outline-2 focus-visible:outline-ink"
+        className="w-10 self-stretch bg-transparent text-center text-base tabular-nums sm:text-sm focus:outline-none focus-visible:outline-2 focus-visible:outline-ink"
       />
       <button
         type="button"

@@ -2,12 +2,15 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import type { MediaFrame } from "@/lib/images";
+import { FramedImage } from "./framed-image";
 
 export type GalleryImage = {
   src: string;
   alt: string;
   focus?: string;
   blurDataURL?: string;
+  frame: MediaFrame;
 };
 
 export function ProductGallery({ images, productName }: { images: GalleryImage[]; productName: string }) {
@@ -30,22 +33,25 @@ export function ProductGallery({ images, productName }: { images: GalleryImage[]
       <figure className="relative flex-1">
         <div className="relative aspect-[4/5] overflow-hidden bg-sand">
           {images.map((image, index) => (
-            <Image
+            <div
               key={image.src}
-              src={image.src}
-              alt={index === activeIndex ? image.alt : ""}
-              aria-hidden={index === activeIndex ? undefined : true}
-              fill
-              preload={index === 0}
-              sizes="(min-width: 1024px) 52vw, 100vw"
-              placeholder={image.blurDataURL ? "blur" : undefined}
-              blurDataURL={image.blurDataURL}
-              className={`object-cover transition-opacity duration-500 ease-[var(--ease-soft)] ${
+              className={`absolute inset-0 transition-opacity duration-500 ease-[var(--ease-soft)] ${
                 index === activeIndex ? "opacity-100" : "opacity-0"
               }`}
-              style={{ objectPosition: image.focus }}
-            />
+            >
+              <FramedImage
+                src={image.src}
+                alt={index === activeIndex ? image.alt : ""}
+                ariaHidden={index === activeIndex ? undefined : true}
+                frame={image.frame}
+                preload={index === 0}
+                sizes="(min-width: 1024px) 52vw, 100vw"
+                focus={image.focus}
+                blurDataURL={image.blurDataURL}
+              />
+            </div>
           ))}
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 ring-1 ring-ink/[0.06] ring-inset" />
         </div>
         {images.length > 1 ? (
           <figcaption className="mt-2 text-xs text-ink-soft tabular-nums" aria-live="polite">
@@ -60,7 +66,7 @@ export function ProductGallery({ images, productName }: { images: GalleryImage[]
           role="group"
           aria-label={`${productName} images`}
           onKeyDown={handleKeyDown}
-          className="flex gap-3 lg:w-20 lg:flex-col"
+          className="flex gap-2.5 sm:gap-3 lg:w-20 lg:flex-col"
         >
           {images.map((image, index) => {
             const selected = index === activeIndex;
@@ -71,7 +77,7 @@ export function ProductGallery({ images, productName }: { images: GalleryImage[]
                 onClick={() => setActiveIndex(index)}
                 aria-pressed={selected}
                 aria-label={`Show image ${index + 1} of ${images.length}`}
-                className={`relative aspect-[4/5] w-16 shrink-0 overflow-hidden bg-sand transition-opacity sm:w-20 ${
+                className={`relative aspect-[4/5] w-[4.5rem] shrink-0 overflow-hidden bg-sand transition-opacity sm:w-20 ${
                   selected ? "opacity-100 ring-1 ring-ink ring-offset-2 ring-offset-ivory" : "opacity-60 hover:opacity-100"
                 }`}
               >

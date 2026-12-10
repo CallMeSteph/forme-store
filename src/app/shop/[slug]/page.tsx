@@ -1,4 +1,4 @@
-import { Plus, RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, MessageCircle, Plus, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,7 +9,7 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { buttonStyles } from "@/components/ui/button";
 import { getCategory } from "@/lib/categories";
 import { formatPrice } from "@/lib/format";
-import { blurData } from "@/lib/blur-data.generated";
+import { blurProps, frameFor } from "@/lib/images";
 import { availabilityLabel, getProduct, getRelatedProducts, products } from "@/lib/products";
 import { site } from "@/lib/site";
 
@@ -51,7 +51,12 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
   const category = getCategory(product.category);
   const related = getRelatedProducts(product);
   const availability = availabilityLabel[product.availability];
-  const gallery = product.images.map((image) => ({ ...image, blurDataURL: blurData[image.src] }));
+  const gallery = product.images.map((image) => ({
+    ...image,
+    blurDataURL: blurProps(image.src).blurDataURL,
+    // Wide shots and small detail sources are mounted on a matching mat rather than cropped or upscaled.
+    frame: frameFor(image.src, { minSourceWidth: 640, maxWidthPct: 92 }),
+  }));
 
   return (
     <>
@@ -148,6 +153,23 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
                     </Link>
                   </p>
                 </Disclosure>
+              </div>
+
+              <div className="mt-8 flex items-start gap-4 bg-paper p-5 ring-1 ring-line ring-inset">
+                <MessageCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} />
+                <div className="text-sm leading-6">
+                  <p className="font-medium">Questions about this piece?</p>
+                  <p className="text-ink-soft">
+                    Sizing, materials or delivery — client care can help before you decide.
+                  </p>
+                  <Link
+                    href="/contact#enquiry"
+                    className="mt-2 inline-flex min-h-10 items-center gap-1.5 font-medium underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
+                  >
+                    Ask client care
+                    <ArrowRight aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ContactForm } from "@/components/contact/contact-form";
@@ -110,6 +110,31 @@ export default function ContactPage() {
               </div>
             </li>
           </ul>
+
+          <aside
+            aria-labelledby="project-contact"
+            className="mt-12 border-t border-line pt-8 text-sm leading-6"
+          >
+            <h3 id="project-contact" className="eyebrow text-ink-soft">
+              About this website
+            </h3>
+            <p className="mt-3 text-ink-soft">
+              {site.name} and its studio details are a fictional concept. The website itself was
+              designed and built by{" "}
+              <span className="text-ink">{site.credit.name}</span> — for professional enquiries
+              about the project, please use the portfolio.
+            </p>
+            <a
+              href={site.credit.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex min-h-10 items-center gap-1.5 font-medium underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
+            >
+              Visit the {site.credit.name} portfolio
+              <ArrowUpRight aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </aside>
         </section>
 
         <section id="enquiry" aria-labelledby="enquiry-title" className="lg:col-span-7 lg:col-start-6">
@@ -134,7 +159,7 @@ export default function ContactPage() {
           <div className="divide-y divide-line border-y border-line lg:col-span-7 lg:col-start-6">
             {faqs.map((faq, index) => (
               <details key={faq.q} className="group" open={index === 0}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-serif text-xl">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 min-h-14 py-5 font-serif text-[1.1875rem] leading-snug sm:text-xl">
                   {faq.q}
                   <span
                     aria-hidden="true"

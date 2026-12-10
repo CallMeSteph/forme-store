@@ -64,7 +64,7 @@ export function Newsletter() {
                   required
                   autoComplete="email"
                   placeholder="you@example.com"
-                  className="h-12 w-full min-w-0 border sm:flex-1 border-ink/25 bg-ivory px-4 text-[0.9375rem] placeholder:text-taupe focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  className="h-12 w-full min-w-0 border sm:flex-1 border-ink/25 bg-ivory px-4 text-base sm:text-[0.9375rem] placeholder:text-taupe focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 />
                 <button type="submit" className={buttonStyles.primary}>
                   Subscribe
