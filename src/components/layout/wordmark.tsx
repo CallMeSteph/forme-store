@@ -6,7 +6,7 @@ export function Wordmark({ className = "" }: { className?: string }) {
     <Link
       href="/"
       aria-label={`${site.name} — ${site.descriptor}, home`}
-      className={`inline-block font-serif text-[1.5rem] leading-none tracking-[var(--tracking-wordmark)] [margin-right:calc(var(--tracking-wordmark)*-1)] ${className}`}
+      className={`inline-block py-2.5 font-serif text-[1.5rem] leading-none tracking-[var(--tracking-wordmark)] [margin-right:calc(var(--tracking-wordmark)*-1)] ${className}`}
     >
       FORME
     </Link>

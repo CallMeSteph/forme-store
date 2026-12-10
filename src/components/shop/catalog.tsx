@@ -89,9 +89,12 @@ export function Catalog({ cards }: Props) {
     <div>
       {/* Controls */}
       <div className="sticky top-16 z-20 -mx-4 border-y border-line bg-ivory/95 px-4 backdrop-blur-md sm:-mx-8 sm:px-8 lg:top-[4.5rem] lg:-mx-12 lg:px-12">
-        <div className="flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-          <nav aria-label="Filter by category" className="-mx-1 overflow-x-auto [scrollbar-width:none]">
-            <ul className="flex min-w-max items-center gap-1">
+        <div className="flex flex-col gap-2.5 py-2.5 sm:gap-3 sm:py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+          <nav
+            aria-label="Filter by category"
+            className="-mx-4 overflow-x-auto overscroll-x-contain px-4 [scrollbar-width:none] [mask-image:linear-gradient(to_right,transparent,#000_1rem,#000_calc(100%-2.5rem),transparent)] sm:-mx-1 sm:px-1 lg:[mask-image:none] [&::-webkit-scrollbar]:hidden"
+          >
+            <ul className="flex min-w-max items-center gap-1 pr-6 lg:pr-0">
               {[{ slug: null, name: "All" } as const, ...categories].map((category) => {
                 const active = query.category === category.slug;
                 return (
@@ -101,7 +104,7 @@ export function Catalog({ cards }: Props) {
                       scroll={false}
                       replace
                       aria-current={active ? "true" : undefined}
-                      className={`inline-flex h-9 items-center gap-1.5 px-3 text-[0.8125rem] transition-colors ${
+                      className={`inline-flex h-11 items-center gap-1.5 px-3.5 text-[0.8125rem] transition-colors lg:h-9 lg:px-3 ${
                         active ? "bg-ink text-ivory" : "text-ink hover:bg-sand"
                       }`}
                     >
@@ -134,7 +137,7 @@ export function Catalog({ cards }: Props) {
                 placeholder="Search pieces"
                 autoComplete="off"
                 aria-controls={resultsId}
-                className="h-10 w-full border border-line bg-paper pr-3 pl-9 text-sm placeholder:text-ink-soft/80 focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="h-11 w-full border border-line bg-paper pr-3 pl-9 text-base sm:text-sm lg:h-10 placeholder:text-ink-soft/80 focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               />
             </div>
             <div className="relative shrink-0">
@@ -145,7 +148,7 @@ export function Catalog({ cards }: Props) {
                 id={sortId}
                 value={query.sort}
                 onChange={(event) => navigate({ sort: event.target.value as SortValue })}
-                className="h-10 appearance-none border border-line bg-paper pr-9 pl-3 text-sm focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="h-11 appearance-none border border-line bg-paper pr-9 pl-3 text-base sm:text-sm lg:h-10 focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 {sortOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -177,7 +180,7 @@ export function Catalog({ cards }: Props) {
                 <button
                   type="button"
                   onClick={() => navigate({ category: null })}
-                  className="inline-flex h-8 items-center gap-1.5 border border-ink/20 bg-paper px-2.5 text-xs transition-colors hover:border-ink"
+                  className="inline-flex h-10 items-center gap-1.5 border border-ink/20 bg-paper px-3 text-xs transition-colors hover:border-ink sm:h-8 sm:px-2.5"
                 >
                   {activeCategory.name}
                   <X aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
@@ -190,7 +193,7 @@ export function Catalog({ cards }: Props) {
                 <button
                   type="button"
                   onClick={() => setText("")}
-                  className="inline-flex h-8 items-center gap-1.5 border border-ink/20 bg-paper px-2.5 text-xs transition-colors hover:border-ink"
+                  className="inline-flex h-10 items-center gap-1.5 border border-ink/20 bg-paper px-3 text-xs transition-colors hover:border-ink sm:h-8 sm:px-2.5"
                 >
                   “{text.trim()}”
                   <X aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
@@ -199,7 +202,7 @@ export function Catalog({ cards }: Props) {
               </li>
             ) : null}
             <li>
-              <button type="button" onClick={clearAll} className="text-xs underline underline-offset-4">
+              <button type="button" onClick={clearAll} className="inline-flex h-10 items-center px-1 text-xs underline underline-offset-4 sm:h-8">
                 Clear all
               </button>
             </li>
@@ -208,7 +211,7 @@ export function Catalog({ cards }: Props) {
       </div>
 
       {visible.length > 0 ? (
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3 lg:gap-y-14 xl:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3 lg:gap-y-14 xl:grid-cols-4">
           {visible.map((product) => (
             <li key={product.slug}>{cards[product.slug]}</li>
           ))}
