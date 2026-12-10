@@ -1,5 +1,7 @@
 import { blurData } from "./blur-data.generated";
-import { imageMeta } from "./image-meta.generated";
+import { imageMeta, type ImageKind } from "./image-meta.generated";
+
+export type { ImageKind };
 
 /**
  * Server-side helpers for local images.
@@ -11,40 +13,58 @@ export function blurProps(src: string): { placeholder?: "blur"; blurDataURL?: st
 }
 
 /**
- * How a photo is composed inside a fixed-ratio frame.
- * - cover: the photo fills the frame (portrait shots that already fit).
- * - mat:   the whole photo is mounted on a tone sampled from its own edges, with a soft
- *          contact shadow — used when cropping would hide the piece (wide shots) or when
- *          the source is too small to fill the frame sharply.
+ * How a photo is presented inside a frame. Every photo sits on a tonal surface; what
+ * changes per kind is how much surface shows and how the photo is mounted on it.
+ *
+ * - product: isolated piece on a studio backdrop → whole photo on a seamless surface,
+ *            generous inner margin, soft lifted shadow.
+ * - room:    interior scene → natural, wide framing with a slim proportional margin.
+ * - detail:  close-up → clean full-bleed framing with gentle depth, no forced mat.
+ *
+ * fit:
+ * - inset:   the photo fills the frame minus the kind's margin (cropping only scenes
+ *            whose proportions already match the frame).
+ * - contain: the whole photo, at its own proportions, centred on the surface.
  */
-export type MediaFrame =
-  | { mode: "cover" }
-  | { mode: "mat"; tone: string; ratio: number; widthPct: number; maxWidth?: number };
-
-type FrameOptions = {
-  /** Frame aspect ratio (width / height). Product frames are 4:5. */
-  frameRatio?: number;
-  /** Sources narrower than this (px) are matted instead of being upscaled. */
-  minSourceWidth?: number;
-  /** Largest share of the frame width the mounted photo may take (percent). */
-  maxWidthPct?: number;
+export type Presentation = {
+  kind: ImageKind;
+  fit: "inset" | "contain";
+  /** Intrinsic width / height. */
+  ratio: number;
+  /** Surface colour behind the photo. */
+  tone: string;
+  /** CSS px cap so low-resolution sources are never enlarged past ~natural size. */
+  maxWidth?: number;
+  lowRes: boolean;
 };
 
-export function frameFor(src: string, { frameRatio = 4 / 5, minSourceWidth = 0, maxWidthPct = 88 }: FrameOptions = {}): MediaFrame {
+/**
+ * card:    product cards (4:5).
+ * gallery: product page gallery — never crops, as the frame changes shape by breakpoint.
+ * tile:    collection / category tiles (editorial scenes, any frame shape).
+ */
+export type PresentationContext = "card" | "gallery" | "tile";
+
+const FALLBACK: Presentation = { kind: "room", fit: "inset", ratio: 4 / 5, tone: "#ebe6dd", lowRes: false };
+
+/** A scene wider than this (w/h) would lose too much of the piece if cropped into a 4:5 card. */
+const CARD_CROP_LIMIT = 1.1;
+
+export function presentationFor(src: string, context: PresentationContext = "card"): Presentation {
   const meta = imageMeta[src];
-  if (!meta) return { mode: "cover" };
+  if (!meta) return FALLBACK;
   const ratio = meta.width / meta.height;
-  const tooWide = ratio > frameRatio * 1.375;
-  const tooSmall = meta.width < minSourceWidth;
-  if (!tooWide && !tooSmall) return { mode: "cover" };
-  // Keep a mat on every side: at most maxWidthPct of the frame width and ~88% of its height.
-  const widthPct = Math.round(Math.min(maxWidthPct, (88 * ratio) / frameRatio));
-  return {
-    mode: "mat",
-    tone: meta.tone,
+  const base = {
+    kind: meta.kind,
     ratio,
-    widthPct,
-    // Never enlarge a small source much beyond its natural size.
-    maxWidth: tooSmall ? Math.round(meta.width * 1.1) : undefined,
+    tone: meta.tone,
+    lowRes: meta.lowRes,
+    maxWidth: meta.lowRes ? Math.round(meta.width * 1.1) : undefined,
   };
+
+  if (context === "gallery") return { ...base, fit: "contain" };
+  if (context === "tile") return { ...base, fit: "inset", maxWidth: undefined };
+  // Cards: isolated pieces are always shown whole; wide scenes too; the rest fill the frame.
+  if (meta.kind === "product" || ratio > CARD_CROP_LIMIT) return { ...base, fit: "contain" };
+  return { ...base, fit: "inset", maxWidth: undefined };
 }

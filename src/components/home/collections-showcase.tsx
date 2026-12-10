@@ -1,10 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getCategory, type Category, type CategorySlug } from "@/lib/categories";
 import { pluralize } from "@/lib/format";
-import { blurProps } from "@/lib/images";
+import { FramedImage } from "@/components/product/framed-image";
+import { blurProps, presentationFor } from "@/lib/images";
 import { getProductsByCategory } from "@/lib/products";
 
 /** Varied proportions give the grid an editorial rhythm rather than four equal tiles. */
@@ -58,13 +58,13 @@ export function CollectionsShowcase() {
             <li key={category.slug} className={cell}>
               <Link href={`/collections/${category.slug}`} className="group block">
                 <div className={`relative overflow-hidden bg-sand ${frame}`}>
-                  <Image
+                  <FramedImage
                     src={category.image.src}
                     alt={category.image.alt}
-                    fill
+                    presentation={presentationFor(category.image.src, "tile")}
                     sizes={sizes}
-                    {...blurProps(category.image.src)}
-                    className="object-cover transition-transform duration-[1100ms] ease-[var(--ease-soft)] group-hover:scale-[1.035]"
+                    blurDataURL={blurProps(category.image.src).blurDataURL}
+                    className="transition-transform duration-[1100ms] ease-[var(--ease-soft)] group-hover:scale-[1.025]"
                   />
                 </div>
                 <div className="mt-4 flex items-start justify-between gap-4 border-t border-line pt-4">

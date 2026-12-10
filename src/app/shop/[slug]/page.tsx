@@ -9,7 +9,7 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { buttonStyles } from "@/components/ui/button";
 import { getCategory } from "@/lib/categories";
 import { formatPrice } from "@/lib/format";
-import { blurProps, frameFor } from "@/lib/images";
+import { blurProps, presentationFor } from "@/lib/images";
 import { availabilityLabel, getProduct, getRelatedProducts, products } from "@/lib/products";
 import { site } from "@/lib/site";
 
@@ -54,8 +54,8 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
   const gallery = product.images.map((image) => ({
     ...image,
     blurDataURL: blurProps(image.src).blurDataURL,
-    // Wide shots and small detail sources are mounted on a matching mat rather than cropped or upscaled.
-    frame: frameFor(image.src, { minSourceWidth: 640, maxWidthPct: 92 }),
+    // Every gallery photo is shown whole on its surface; small sources are never enlarged.
+    presentation: presentationFor(image.src, "gallery"),
   }));
 
   return (

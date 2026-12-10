@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductGrid } from "@/components/product/product-grid";
@@ -8,7 +7,8 @@ import { buttonStyles } from "@/components/ui/button";
 import { sortProducts } from "@/lib/catalog";
 import { categories, getCategory } from "@/lib/categories";
 import { pluralize } from "@/lib/format";
-import { blurProps } from "@/lib/images";
+import { FramedImage } from "@/components/product/framed-image";
+import { blurProps, presentationFor } from "@/lib/images";
 import { getProductsByCategory, products } from "@/lib/products";
 
 /** Every page is fully static; unknown slugs render (and 404) before any response is sent. */
@@ -70,14 +70,13 @@ export default async function CollectionPage({ params }: PageProps<"/collections
             </Link>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden bg-sand lg:col-span-7 lg:aspect-[16/11]">
-            <Image
+            <FramedImage
               src={category.image.src}
               alt={category.image.alt}
-              fill
+              presentation={presentationFor(category.image.src, "tile")}
               preload
               sizes="(min-width: 1024px) 56vw, 100vw"
-              {...blurProps(category.image.src)}
-              className="object-cover"
+              blurDataURL={blurProps(category.image.src).blurDataURL}
             />
           </div>
         </div>
