@@ -148,7 +148,7 @@ export function Catalog({ cards }: Props) {
                 id={sortId}
                 value={query.sort}
                 onChange={(event) => navigate({ sort: event.target.value as SortValue })}
-                className="h-11 appearance-none border border-line bg-paper pr-9 pl-3 text-base sm:text-sm lg:h-10 focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="h-11 w-[9.5rem] appearance-none truncate border border-line bg-paper pr-9 pl-3 text-base sm:w-auto sm:text-sm lg:h-10 focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 {sortOptions.map((option) => (
                   <option key={option.value} value={option.value}>

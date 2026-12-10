@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getCategory } from "@/lib/categories";
 import { formatPrice } from "@/lib/format";
-import { blurProps, frameFor } from "@/lib/images";
+import { blurProps, presentationFor } from "@/lib/images";
 import { availabilityLabel, type Product } from "@/lib/products";
 import { FramedImage } from "./framed-image";
 
@@ -29,7 +29,7 @@ export function ProductCard({ product, sizes = DEFAULT_SIZES, preload = false, h
         <FramedImage
           src={primary.src}
           alt={primary.alt}
-          frame={frameFor(primary.src)}
+          presentation={presentationFor(primary.src)}
           sizes={sizes}
           preload={preload}
           focus={primary.focus}
@@ -38,11 +38,9 @@ export function ProductCard({ product, sizes = DEFAULT_SIZES, preload = false, h
         />
         {secondary ? (
           <div className="absolute inset-0 opacity-0 transition-opacity duration-500 ease-[var(--ease-soft)] [@media(hover:hover)]:group-hover:opacity-100">
-            <FramedImage src={secondary.src} alt="" ariaHidden frame={frameFor(secondary.src)} sizes={sizes} />
+            <FramedImage src={secondary.src} alt="" ariaHidden presentation={presentationFor(secondary.src)} sizes={sizes} />
           </div>
         ) : null}
-        {/* Hairline keeps pale photos from dissolving into the ivory page. */}
-        <span aria-hidden="true" className="pointer-events-none absolute inset-0 ring-1 ring-ink/[0.06] ring-inset" />
         {badge ? (
           <span className="eyebrow absolute top-3 left-3 bg-paper/95 px-2 py-1 text-[0.625rem] text-ink shadow-[0_1px_2px_rgb(32_32_30/0.08)]">
             {badge}

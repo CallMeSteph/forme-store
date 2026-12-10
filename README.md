@@ -66,7 +66,21 @@ npx tsc --noEmit
 npm run build && npm start
 ```
 
-If you add or replace images in `public/images`, regenerate the image metadata with `python3 scripts/generate-blur.py` (requires Pillow). It writes the blur placeholders plus each photo's intrinsic size and an edge-sampled backdrop tone: wide shots and low-resolution details are then mounted whole on a matching mat (with a soft contact shadow) instead of being cropped or upscaled inside the 4:5 product frames.
+If you add or replace images in `public/images`, regenerate the image metadata with `python3 scripts/generate-blur.py` (requires Pillow).
+
+### Photo presentation
+
+Product and collection photos are never pasted flat onto the page. `FramedImage` (`src/components/product/framed-image.tsx`) always places them on a tonal surface, and the generator classifies every image so the treatment fits the photo:
+
+| Kind | Detected by | Presentation |
+| --- | --- | --- |
+| `product` | plain studio backdrop (low edge variation), or a reviewed override | whole photo on a seamless surface in its own backdrop tone, ~8% inner margin, soft lifted shadow |
+| `room` | interior / lifestyle scene | natural framing with a slim proportional margin on a warm sand surface; wide scenes are shown whole rather than cropped |
+| `detail` | `*-detail-*` files | clean full-bleed framing with gentle inner depth |
+
+`presentationFor(src, context)` (`src/lib/images.ts`) picks the fit per context: product cards (4:5), the product gallery (never crops; 5:4 on tablets so it stays below the fold) and collection tiles. Overrides live in `KIND_OVERRIDES` in the generator.
+
+**Image replacement backlog.** The generator lists sources under 640px wide. They are shown at no more than ~110% of their natural size (never upscaled to fill a frame) and should be replaced with larger originals when available: Cove sofa details 1–2, Dune details 1–2, Haven detail 2, Noma details 1–2, Petal details 1–2, Solis detail 1, Trio details 1–2.
 
 ## Deploying to Vercel
 

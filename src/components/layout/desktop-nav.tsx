@@ -13,7 +13,7 @@ export function DesktopNav() {
   const pathname = usePathname();
   return (
     <nav aria-label="Primary" className="hidden lg:block">
-      <ul className="flex items-center gap-6 xl:gap-8">
+      <ul className="flex items-center gap-4 xl:gap-8">
         {primaryNav.map((item) => {
           const active = isActivePath(pathname, item.href);
           return (
@@ -21,7 +21,7 @@ export function DesktopNav() {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className="group relative py-2 text-[0.8125rem] tracking-[0.02em] text-ink"
+                className="group relative py-2 text-[0.8125rem] tracking-[0.02em] whitespace-nowrap text-ink"
               >
                 {item.label}
                 <span

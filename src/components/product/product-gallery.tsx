@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { MediaFrame } from "@/lib/images";
+import type { Presentation } from "@/lib/images";
 import { FramedImage } from "./framed-image";
 
 export type GalleryImage = {
@@ -10,7 +10,7 @@ export type GalleryImage = {
   alt: string;
   focus?: string;
   blurDataURL?: string;
-  frame: MediaFrame;
+  presentation: Presentation;
 };
 
 export function ProductGallery({ images, productName }: { images: GalleryImage[]; productName: string }) {
@@ -31,7 +31,7 @@ export function ProductGallery({ images, productName }: { images: GalleryImage[]
   return (
     <div className="flex flex-col gap-3 sm:gap-4 lg:flex-row-reverse">
       <figure className="relative flex-1">
-        <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+        <div className="relative aspect-[4/5] overflow-hidden bg-sand sm:aspect-[5/4] lg:aspect-[4/5]">
           {images.map((image, index) => (
             <div
               key={image.src}
@@ -43,15 +43,14 @@ export function ProductGallery({ images, productName }: { images: GalleryImage[]
                 src={image.src}
                 alt={index === activeIndex ? image.alt : ""}
                 ariaHidden={index === activeIndex ? undefined : true}
-                frame={image.frame}
+                presentation={image.presentation}
                 preload={index === 0}
-                sizes="(min-width: 1024px) 52vw, 100vw"
+                sizes="(min-width: 1024px) 52vw, (min-width: 640px) 80vw, 100vw"
                 focus={image.focus}
                 blurDataURL={image.blurDataURL}
               />
             </div>
           ))}
-          <span aria-hidden="true" className="pointer-events-none absolute inset-0 ring-1 ring-ink/[0.06] ring-inset" />
         </div>
         {images.length > 1 ? (
           <figcaption className="mt-2 text-xs text-ink-soft tabular-nums" aria-live="polite">
